@@ -1,27 +1,55 @@
 <!DOCTYPE html>
+<!--
+  HTML VERSION
+  Structure of the pricing page: what appears, and in what order.
+  Color, type, spacing, and layout live in styles.css.
+-->
 <html lang="en">
 <head>
+    <!-- HEAD: browser setup. Nothing in this block is drawn on the page. -->
+
+    <!-- Read the file as UTF-8 so all characters display correctly. -->
     <meta charset="UTF-8">
+    <!-- Scale the page to the device width (phones, tablets, desktops). -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Text shown in the browser tab. -->
     <title>Pricing Plans — HTML version</title>
+
+    <!-- FONT LINKS: these three work together to load Inter. -->
+    <!-- Start connecting to Google Fonts early so Inter loads faster. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Same early connection, for the font files on Google’s second domain. -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Inter, weights 400–700. display=swap shows a fallback until Inter arrives. -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- STYLESHEET LINK: attach styles.css (shared by the HTML and JSX pages). -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Badge at the top of the window. Marks this page as the HTML version. -->
     <p class="page-label"><strong>HTML version</strong> — static markup</p>
+
+    <!-- CARD ROW: holds the three plan cards in one horizontal group. -->
     <div class="cards-container">
+
+        <!-- HOBBY CARD: plan name, price, features, and button. -->
         <div class="card">
+            <!-- Upper area of the card. The button is pinned below this block. -->
             <div class="card-top">
+                <!-- Plan name -->
                 <h3 class="card-title">Hobby</h3>
+                <!-- Price. Hobby is free, so there is no “/mo.” -->
                 <p class="card-price">
                     <span class="card-price-amount">Free</span>
                 </p>
+                <!-- Feature block: short intro, then the checklist. -->
                 <div class="card-content">
                     <p class="includes-text">Includes:</p>
+                    <!-- Checklist. CSS hides the default bullets and uses ✓ instead. -->
                     <ul class="features-list">
                         <li>
+                            <!-- Check mark next to the feature text -->
                             <span class="checkmark">✓</span>
                             No credit card required
                         </li>
@@ -36,14 +64,19 @@
                     </ul>
                 </div>
             </div>
+            <!-- Secondary button: light fill. download-button is the shared pill shape. -->
             <button class="download-button secondary">Download</button>
         </div>
+
+        <!-- PRO CARD: same structure as Hobby, with paid price and a primary button. -->
         <div class="card">
             <div class="card-top">
                 <h3 class="card-title">Pro</h3>
+                <!-- Price amount and the smaller “/mo.” sit on one baseline. -->
                 <p class="card-price">
                     <span class="card-price-amount">$20</span>
                     <span class="card-price-period">/mo.</span>
+                    <span class="card-price-amount"> - Popular!!!!</span>
                 </p>
                 <div class="card-content">
                     <p class="includes-text">Everything in Hobby, plus:</p>
@@ -67,7 +100,41 @@
                     </ul>
                 </div>
             </div>
+            <!-- Primary button: dark fill, used to highlight the featured plan. -->
             <button class="download-button primary">Get Pro</button>
+        </div>
+
+        <!-- ENTERPRISE CARD: same structure again. Secondary button. -->
+        <div class="card">
+            <div class="card-top">
+                <h3 class="card-title">Enterprises</h3>
+                <p class="card-price">
+                    <span class="card-price-amount">$99</span>
+                    <span class="card-price-period">/mo.</span>
+                </p>
+                <div class="card-content">
+                    <p class="includes-text">Everything in Pro, plus:</p>
+                    <ul class="features-list">
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Extended limits on Agent
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Unlimited Tab completions
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Background Agents
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            Maximum context windows
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <button class="download-button secondary">Get Enterprise</button>
         </div>
     </div>
 </body>

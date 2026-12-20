@@ -1,43 +1,91 @@
+/* ==========================================================================
+   STYLES.CSS
+   Shared look for the HTML and JSX pricing pages.
+   Class names here match the markup (for example .card and .download-button).
+
+   Contents
+   1. Reset
+   2. Page
+   3. Card row
+   4. Card
+   5. Title and price
+   6. Features
+   7. Buttons
+   8. Page label
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. RESET
+   Clears default browser spacing so layout starts from a clean slate.
+   -------------------------------------------------------------------------- */
+
 * {
     margin: 0;
     padding: 0;
+    /* Padding counts inside the width, so a 320px card stays 320px. */
     box-sizing: border-box;
 }
 
+
+/* --------------------------------------------------------------------------
+   2. PAGE
+   Cream background, Inter type, and a centered layout on a full-height page.
+   -------------------------------------------------------------------------- */
+
 body {
+    /* Inter first; the rest are system fallbacks if Inter has not loaded. */
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #f7f7f4;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 20px;
+    justify-content: center; /* Center the card row left to right */
+    align-items: center;     /* Center the card row top to bottom */
+    min-height: 100vh;       /* Fill the full window height */
+    padding: 20px;           /* Keep cards off the window edges */
 }
+
+
+/* --------------------------------------------------------------------------
+   3. CARD ROW
+   Places the three cards side by side, with equal space between them.
+   -------------------------------------------------------------------------- */
 
 .cards-container {
     display: flex;
     flex-direction: row;
-    gap: 24px;
-    flex-wrap: nowrap;
+    gap: 24px;          /* Space between cards */
+    flex-wrap: nowrap;  /* Keep cards on one line */
     justify-content: center;
     align-items: flex-start;
 }
 
+
+/* --------------------------------------------------------------------------
+   4. CARD
+   One plan: title, price, features, and a button at the bottom.
+   -------------------------------------------------------------------------- */
+
 .card {
     display: flex;
-    flex-direction: column;
-    min-height: 380px;
+    flex-direction: column; /* Stack content, then the button */
+    min-height: 380px;      /* Equal card height, even with shorter feature lists */
     background-color: #f2f1ed;
     border-radius: 4px;
     padding: 16px;
     width: 320px;
-    flex-shrink: 0;
+    flex-shrink: 0;         /* Hold 320px even if the row is tight */
 }
 
 .card-top {
     display: flex;
     flex-direction: column;
 }
+
+
+/* --------------------------------------------------------------------------
+   5. TITLE AND PRICE
+   Plan name in dark brown. Price is a softer, half-opacity version of the same color.
+   -------------------------------------------------------------------------- */
 
 .card-title {
     font-size: 22px;
@@ -49,9 +97,9 @@ body {
 
 .card-price {
     font-size: 20px;
-    color: rgba(38, 37, 30, 0.5);
+    color: rgba(38, 37, 30, 0.5); /* 50% opacity of the title color */
     display: inline-flex;
-    align-items: baseline;
+    align-items: baseline; /* Line up “$20” and “/mo.” on the same baseline */
 }
 
 .card-price-amount {
@@ -61,28 +109,34 @@ body {
 }
 
 .card-price-period {
-    font-size: 14px;
+    font-size: 14px; /* Smaller than the amount, so “/mo.” reads as a suffix */
     color: rgba(38, 37, 30, 0.5);
 }
 
 .card-content {
-    margin-bottom: 32px;
+    margin-bottom: 32px; /* Space between the features and the button */
 }
 
 .includes-text {
     font-size: 16px;
     color: rgba(38, 37, 30, 0.5);
-    margin: 16px 0px;
+    margin: 16px 0px; /* Space above and below the “Includes:” line */
 }
 
+
+/* --------------------------------------------------------------------------
+   6. FEATURES
+   Checklist with a ✓ in place of bullets.
+   -------------------------------------------------------------------------- */
+
 .features-list {
-    list-style: none;
+    list-style: none; /* Hide default bullets */
     padding: 0;
 }
 
 .features-list li {
     display: flex;
-    align-items: center;
+    align-items: center; /* Vertically center the check mark with the text */
     margin-bottom: 8px;
     font-size: 16px;
     color: #26251e;
@@ -91,22 +145,29 @@ body {
 .checkmark {
     color: #26251e;
     font-size: 14px;
-    margin-right: 10px;
+    margin-right: 10px; /* Gap between the ✓ and the feature text */
     font-weight: 400;
 }
 
+
+/* --------------------------------------------------------------------------
+   7. BUTTONS
+   Shared pill button, plus variants:
+   secondary = light fill, primary = dark fill, tertiary = outlined.
+   -------------------------------------------------------------------------- */
+
 .download-button {
-    margin-top: auto;
-    width: fit-content;
+    margin-top: auto; /* Push the button to the bottom of the card */
+    width: fit-content; /* Hug the label instead of stretching full width */
     background-color: #e6e5e0;
     border: none;
-    border-radius: 999px;
+    border-radius: 999px; /* Fully rounded pill */
     padding: 14px 24px;
     font-size: 16px;
     font-weight: 500;
     color: #333;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease; /* Soft color change on hover */
 }
 
 .download-button:hover {
@@ -117,6 +178,7 @@ body {
     background-color: #D8D6CE;
 }
 
+/* Primary: dark button, used for the featured plan */
 .download-button.primary {
     background-color: #111;
     color: #fff;
@@ -130,17 +192,38 @@ body {
     background-color: #333;
 }
 
+/* Tertiary: outlined button (used on the JSX page) */
+.download-button.tertiary {
+    background-color: transparent;
+    color: #111;
+    border: 1px solid #111;
+}
+
+.download-button.tertiary:hover {
+    background-color: #D8D6CE;
+}
+
+.download-button.tertiary:active {
+    background-color: #D8D6CE;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. PAGE LABEL
+   Small badge fixed to the top center of the window.
+   -------------------------------------------------------------------------- */
+
 .page-label {
-    position: fixed;
+    position: fixed;     /* Stay put while the page scrolls */
     top: 16px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%); /* Shift back by half its width to true-center */
     font-size: 14px;
     color: #666;
     background: #fff;
+    border: 1px solid #111;
     padding: 8px 16px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .page-label strong {
